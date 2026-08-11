@@ -193,7 +193,7 @@ jobs:
           .package-venv/bin/python -m pip install dist/*.whl
           .package-venv/bin/python -m pip check
           .package-venv/bin/plant-evidence --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
