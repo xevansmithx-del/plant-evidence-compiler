@@ -1,0 +1,158 @@
+schema_version: "1.0"
+
+project:
+  id: illustrative-dominant-resistance
+  title: Illustrative paired dominant-resistance causal study
+  species: Illustrative crop species
+  study_kind: dominant_resistance
+  summary: >-
+    Synthetic fixture separating a complete candidate registry from the donor,
+    pathogen, material, and transformation evidence needed for causality.
+
+identities:
+  - id: candidate-registry
+    kind: dataset
+    label: Synthetic two-locus candidate registry
+    accession: SYNTH-DR-REGISTRY-001
+  - id: resistant-material
+    kind: germplasm
+    label: Unresolved resistant material
+    accession: SYNTH-DR-MATERIAL-001
+  - id: challenge-isolate
+    kind: isolate
+    label: Unresolved challenge isolate
+    accession: SYNTH-DR-ISOLATE-001
+
+identity_edges: []
+
+source_receipts:
+  - id: synthetic-fixture-receipt
+    kind: synthetic_fixture
+    title: Truth-known dominant-resistance fixture receipt
+    citation: Plant Evidence Compiler synthetic fixture, version 1.
+    checksum_sha256: "2222222222222222222222222222222222222222222222222222222222222222"
+    verified: true
+    identity_ids:
+      - candidate-registry
+      - resistant-material
+      - challenge-isolate
+
+evidence:
+  - id: fixture-provenance
+    kind: provenance
+    title: Synthetic fixture provenance
+    description: >-
+      All scenario fields are public and synthetic; no external biological
+      payload or real material identity is asserted.
+    method: declarative YAML fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - candidate-registry
+      - resistant-material
+      - challenge-isolate
+    gate_ids:
+      - input_provenance
+      - reproducibility
+  - id: registry-structure
+    kind: metadata
+    title: Synthetic candidate-registry structure
+    description: >-
+      The scenario declares a structurally complete candidate registry while
+      withholding donor-specific and experimental evidence.
+    method: synthetic truth-known fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - candidate-registry
+    gate_ids:
+      - candidate_identity
+    claim_ids:
+      - identify-causal-alleles
+
+gates:
+  - id: identity_lock
+    disposition: HOLD
+    rationale: Resistant and susceptible material identities are unresolved.
+  - id: input_provenance
+    disposition: PASS
+    rationale: The fixture contains only a synthetic registry and no external payload.
+    evidence_ids:
+      - fixture-provenance
+  - id: reproducibility
+    disposition: PASS
+    rationale: The synthetic scenario is fully represented in this YAML fixture.
+    evidence_ids:
+      - fixture-provenance
+  - id: contradiction_review
+    disposition: HOLD
+    rationale: Candidate-registry evidence remains below the causal claim.
+    evidence_ids:
+      - registry-structure
+  - id: candidate_identity
+    disposition: PASS
+    rationale: The synthetic registry is sufficient for bounded planning.
+    evidence_ids:
+      - registry-structure
+  - id: donor_haplotype
+    disposition: HOLD
+    rationale: Resistant-material haplotypes are not authenticated or resolved.
+  - id: necessity_design
+    disposition: HOLD
+    rationale: A genotype-locked necessity experiment is not declared.
+  - id: sufficiency_design
+    disposition: HOLD
+    rationale: A genotype-locked sufficiency experiment is not declared.
+  - id: rescue_design
+    disposition: HOLD
+    rationale: A rescue experiment is not declared.
+  - id: recognition_design
+    disposition: HOLD
+    rationale: A bounded recognition experiment is not declared.
+  - id: phenotype_design
+    disposition: HOLD
+    rationale: A blinded, replicated disease phenotype design is not declared.
+  - id: authenticated_material
+    disposition: HOLD
+    rationale: Matched resistant and susceptible experimental material is unavailable.
+  - id: authenticated_pathogen_isolate
+    disposition: HOLD
+    rationale: The challenge isolate and its custody are unresolved.
+  - id: transformation_readiness
+    disposition: HOLD
+    rationale: No validated delivery and regeneration route is declared for the material.
+
+claims:
+  - id: identify-causal-alleles
+    statement: Identify causal resistance alleles and validate their disease phenotype.
+    requested_level: causal
+    evidence_ids:
+      - registry-structure
+    public: true
+
+claim_ceiling:
+  level: descriptive
+  rationale: >-
+    Candidate organization and causal-experiment planning are permitted; causal
+    alleles and resistance phenotypes require donor and experimental evidence.
+  evidence_ids:
+    - registry-structure
+
+contradictions:
+  - id: candidate-causality-gap
+    statement: Candidate-registry completeness does not establish a causal donor allele.
+    severity: major
+    claim_ids:
+      - identify-causal-alleles
+    evidence_ids:
+      - registry-structure
+    resolved: false
+
+public_release:
+  license: Apache-2.0
+  data_classification: public
+  contains_unpublished_sequences: false
+  contains_personal_data: false
+  contains_secrets: false

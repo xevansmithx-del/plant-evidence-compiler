@@ -1,0 +1,153 @@
+[
+  {
+    "name": "PlantEvidence_preflight",
+    "type": "PlantEvidenceTool",
+    "description": "Preflight a public-safe plant research project YAML path or inline specification. Returns a deterministic decision and blockers without writing a capsule. A successful tool call may still contain HOLD, STOP, INVALID, or NO_RELEASE.",
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project"],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "const": "preflight",
+          "description": "Operation selected by this wrapper. Usually omitted by callers."
+        },
+        "project": {
+          "description": "Project YAML/JSON path or an inline project specification object.",
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "object", "minProperties": 1}
+          ]
+        }
+      }
+    },
+    "return_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision"],
+          "properties": {
+            "decision": {"type": "object", "additionalProperties": true}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["error"],
+          "properties": {
+            "error": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "test_examples": [
+      {"project": "examples/projects/susceptibility_knockout.yaml"}
+    ]
+  },
+  {
+    "name": "PlantEvidence_compile",
+    "type": "PlantEvidenceTool",
+    "description": "Compile a public-safe plant project into a deterministic evidence capsule at an explicit output directory. Returns the decision and capsule path. Compilation records blockers; it does not convert a HOLD or NO_RELEASE into scientific approval.",
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "out_dir"],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "const": "compile",
+          "description": "Operation selected by this wrapper. Usually omitted by callers."
+        },
+        "project": {
+          "description": "Project YAML/JSON path or an inline project specification object.",
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "object", "minProperties": 1}
+          ]
+        },
+        "out_dir": {
+          "type": "string",
+          "minLength": 1,
+          "description": "New or empty directory in which to create the compiled research capsule."
+        },
+        "reuse_if_identical": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, an existing valid capsule may be reused only when its normalized input digest is identical. No files are overwritten."
+        }
+      }
+    },
+    "return_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision", "capsule_path"],
+          "properties": {
+            "decision": {"type": "object", "additionalProperties": true},
+            "capsule_path": {"type": "string"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["error"],
+          "properties": {
+            "error": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "test_examples": [
+      {
+        "project": "examples/projects/susceptibility_knockout.yaml",
+        "out_dir": "build/tooluniverse-example-capsule",
+        "reuse_if_identical": true
+      }
+    ]
+  },
+  {
+    "name": "PlantEvidence_validate",
+    "type": "PlantEvidenceTool",
+    "description": "Validate the structure, manifest, and fixity of a compiled Plant Evidence capsule. Returns a machine-readable validation report. Integrity success does not establish biological truth, novelty, rights clearance, or release authority.",
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capsule"],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "const": "validate",
+          "description": "Operation selected by this wrapper. Usually omitted by callers."
+        },
+        "capsule": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to a previously compiled research capsule directory."
+        }
+      }
+    },
+    "return_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["validation"],
+          "properties": {
+            "validation": {"type": "object", "additionalProperties": true}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["error"],
+          "properties": {
+            "error": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "test_examples": [
+      {"capsule": "build/tooluniverse-example-capsule"}
+    ]
+  }
+]

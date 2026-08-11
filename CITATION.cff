@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the exact release or commit and this repository record."
+title: "Plant Evidence Compiler"
+type: software
+version: 0.1.0
+date-released: 2026-08-11
+authors:
+  - name: "Plant Evidence Compiler contributors"
+repository-code: "https://github.com/xevansmithx-del/plant-evidence-compiler"
+url: "https://github.com/xevansmithx-del/plant-evidence-compiler"
+license: Apache-2.0
+abstract: >-
+  A fail-closed evidence, claim-gating, and reproducible-capsule compiler for
+  plant genomics research and experimental planning.
+keywords:
+  - plant genomics
+  - reproducibility
+  - provenance
+  - evidence synthesis
+  - bioinformatics

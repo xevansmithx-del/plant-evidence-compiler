@@ -1,0 +1,20 @@
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include CODE_OF_CONDUCT.md
+include CONTRIBUTING.md
+include LICENSE
+include SECURITY.md
+include pyproject.toml
+include uv.lock
+
+graft docs
+graft examples
+recursive-include scripts *.py
+recursive-include tests *.py
+graft .github
+graft src/plant_evidence_tu/data
+
+global-exclude *.py[cod]
+global-exclude __pycache__
+global-exclude .DS_Store

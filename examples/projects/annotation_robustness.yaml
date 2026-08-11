@@ -1,0 +1,149 @@
+schema_version: "1.0"
+
+project:
+  id: illustrative-annotation-robustness
+  title: Illustrative annotation-robustness study
+  species: Illustrative crop species
+  study_kind: annotation_robustness
+  summary: >-
+    Synthetic fixture distinguishing bounded sequence-call robustness from
+    prevalence, completeness, novelty, and absence claims.
+
+identities:
+  - id: bounded-sequence-panel
+    kind: dataset
+    label: Synthetic bounded sequence panel
+    accession: SYNTH-AR-PANEL-001
+  - id: convenience-corpus
+    kind: dataset
+    label: Synthetic convenience corpus
+    accession: SYNTH-AR-CORPUS-001
+
+identity_edges:
+  - source_id: bounded-sequence-panel
+    target_id: convenience-corpus
+    relation: compared_against
+
+source_receipts:
+  - id: synthetic-fixture-receipt
+    kind: synthetic_fixture
+    title: Truth-known annotation-robustness fixture receipt
+    citation: Plant Evidence Compiler synthetic fixture, version 1.
+    checksum_sha256: "3333333333333333333333333333333333333333333333333333333333333333"
+    verified: true
+    identity_ids:
+      - bounded-sequence-panel
+      - convenience-corpus
+
+evidence:
+  - id: fixture-provenance
+    kind: provenance
+    title: Synthetic fixture provenance
+    description: >-
+      The panel and corpus identifiers are public synthetic scenario objects;
+      no external biological payload or population sampling frame is asserted.
+    method: declarative YAML fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - bounded-sequence-panel
+      - convenience-corpus
+    gate_ids:
+      - identity_lock
+      - input_provenance
+      - reproducibility
+      - assembly_set
+      - null_preservation
+  - id: bounded-robustness-result
+    kind: comparative
+    title: Synthetic bounded sequence-call robustness result
+    description: >-
+      Truth-known fixture calls agree under the two declared illustrative
+      methods. The panel is not an eligible prevalence sampling frame.
+    method: synthetic truth-known fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - bounded-sequence-panel
+    gate_ids:
+      - annotation_comparability
+    claim_ids:
+      - estimate-species-prevalence
+
+gates:
+  - id: identity_lock
+    disposition: PASS
+    rationale: The synthetic panel identities are explicit within the fixture.
+    evidence_ids:
+      - fixture-provenance
+  - id: input_provenance
+    disposition: PASS
+    rationale: The fixture contains no external or restricted input payload.
+    evidence_ids:
+      - fixture-provenance
+  - id: reproducibility
+    disposition: PASS
+    rationale: The truth-known scenario is versioned in a deterministic YAML fixture.
+    evidence_ids:
+      - fixture-provenance
+  - id: contradiction_review
+    disposition: HOLD
+    rationale: The prevalence-versus-denominator contradiction is unresolved.
+    evidence_ids:
+      - bounded-robustness-result
+  - id: assembly_set
+    disposition: PASS
+    rationale: The bounded synthetic panel is fixed for the method comparison.
+    evidence_ids:
+      - fixture-provenance
+  - id: annotation_comparability
+    disposition: PASS
+    rationale: The synthetic result supports only bounded method robustness.
+    evidence_ids:
+      - bounded-robustness-result
+  - id: denominator_definition
+    disposition: HOLD
+    rationale: The convenience corpus is not an eligible prevalence denominator.
+  - id: null_preservation
+    disposition: PASS
+    rationale: The fixture explicitly preserves null and unresolved states.
+    evidence_ids:
+      - fixture-provenance
+  - id: corpus_completeness
+    disposition: HOLD
+    rationale: Corpus completeness and zero/failure semantics are unresolved.
+
+claims:
+  - id: estimate-species-prevalence
+    statement: Estimate prevalence and absence of the sequence call across the species.
+    requested_level: association
+    evidence_ids:
+      - bounded-robustness-result
+    public: true
+
+claim_ceiling:
+  level: similarity
+  rationale: >-
+    Only stability of the declared sequence call under the bounded synthetic
+    methods is supported.
+  evidence_ids:
+    - bounded-robustness-result
+
+contradictions:
+  - id: prevalence-denominator-gap
+    statement: The requested prevalence claim exceeds the convenience corpus design.
+    severity: major
+    claim_ids:
+      - estimate-species-prevalence
+    evidence_ids:
+      - bounded-robustness-result
+    resolved: false
+
+public_release:
+  license: Apache-2.0
+  data_classification: public
+  contains_unpublished_sequences: false
+  contains_personal_data: false
+  contains_secrets: false

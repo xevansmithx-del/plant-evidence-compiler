@@ -1,0 +1,124 @@
+schema_version: "1.0"
+
+project:
+  id: illustrative-provenance-audit
+  title: Illustrative legacy-label provenance audit
+  species: Illustrative plant clade
+  study_kind: provenance_audit
+  summary: >-
+    Synthetic post-exposure protocol fixture that keeps database labels,
+    literature use, identity bridges, and biological interpretation separate.
+
+identities:
+  - id: legacy-label
+    kind: reference
+    label: Synthetic legacy label
+    accession: SYNTH-PA-LABEL-001
+  - id: public-record-corpus
+    kind: dataset
+    label: Unexecuted synthetic public-record corpus
+    accession: SYNTH-PA-RECORDS-001
+  - id: literature-corpus
+    kind: dataset
+    label: Unexecuted synthetic literature corpus
+    accession: SYNTH-PA-LITERATURE-001
+
+identity_edges: []
+
+source_receipts:
+  - id: synthetic-fixture-receipt
+    kind: synthetic_fixture
+    title: Truth-known provenance-audit fixture receipt
+    citation: Plant Evidence Compiler synthetic fixture, version 1.
+    checksum_sha256: "4444444444444444444444444444444444444444444444444444444444444444"
+    verified: true
+    identity_ids:
+      - legacy-label
+      - public-record-corpus
+      - literature-corpus
+
+evidence:
+  - id: frozen-protocol
+    kind: provenance
+    title: Synthetic prospective protocol definition
+    description: >-
+      The scenario declares a protocol and prior-exposure boundary, not an
+      executed census or a record-to-publication provenance link.
+    method: synthetic truth-known fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - legacy-label
+      - public-record-corpus
+      - literature-corpus
+    gate_ids:
+      - input_provenance
+    claim_ids:
+      - characterize-label-provenance
+
+gates:
+  - id: identity_lock
+    disposition: HOLD
+    rationale: Record-to-publication identity bridges are unresolved.
+  - id: input_provenance
+    disposition: PASS
+    rationale: The synthetic protocol is adequate for planning its bounded audit.
+    evidence_ids:
+      - frozen-protocol
+  - id: reproducibility
+    disposition: HOLD
+    rationale: The prospective target census has not been executed or replayed.
+  - id: contradiction_review
+    disposition: HOLD
+    rationale: The protocol-versus-provenance-chain contradiction is unresolved.
+    evidence_ids:
+      - frozen-protocol
+  - id: artifact_manifest
+    disposition: HOLD
+    rationale: No sealed manifest exists for an executed record and literature corpus.
+  - id: rights_and_licenses
+    disposition: HOLD
+    rationale: Rights and redistribution terms for target evidence are not locked.
+  - id: prospective_corpus_execution
+    disposition: HOLD
+    rationale: The registered record and literature census has not been executed.
+  - id: record_publication_identity_bridge
+    disposition: HOLD
+    rationale: Explicit record-to-publication identity bridges are unavailable.
+  - id: independent_domain_review
+    disposition: HOLD
+    rationale: Qualified review of coded provenance evidence has not occurred.
+
+claims:
+  - id: characterize-label-provenance
+    statement: Characterize label use and link it to time-resolved public provenance.
+    requested_level: association
+    evidence_ids:
+      - frozen-protocol
+    public: true
+
+claim_ceiling:
+  level: descriptive
+  rationale: >-
+    Protocol and provenance planning only; no function, orthology,
+    misannotation, or database-to-publication causation is supported.
+  evidence_ids:
+    - frozen-protocol
+
+contradictions:
+  - id: provenance-link-gap
+    statement: A protocol definition is not an executed provenance chain.
+    severity: major
+    claim_ids:
+      - characterize-label-provenance
+    evidence_ids:
+      - frozen-protocol
+    resolved: false
+
+public_release:
+  license: Apache-2.0
+  data_classification: public
+  contains_unpublished_sequences: false
+  contains_personal_data: false
+  contains_secrets: false

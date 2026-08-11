@@ -1,0 +1,37 @@
+name: Feature or adapter proposal
+description: Propose a gate, evidence model, crop pattern, or optional adapter.
+title: "[Proposal]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question and unit of analysis
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Inputs, evidence, and failure semantics
+      description: Include identity, rights, version, no-result, and missingness rules.
+    validations:
+      required: true
+  - type: textarea
+    id: ceiling
+    attributes:
+      label: Maximum supported claim and explicit non-claims
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Truth-known and adversarial tests
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public-data confirmation
+      options:
+        - label: This proposal contains no private or restricted project material.
+          required: true

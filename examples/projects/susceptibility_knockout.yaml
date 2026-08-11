@@ -1,0 +1,146 @@
+schema_version: "1.0"
+
+project:
+  id: illustrative-susceptibility-knockout
+  title: Illustrative susceptibility-gene knockout preflight
+  species: Illustrative crop species
+  study_kind: susceptibility_knockout
+  summary: >-
+    Synthetic fixture showing why edit-release material must match an exact,
+    complete reference and resolved target haplotypes.
+
+identities:
+  - id: editing-stock
+    kind: germplasm
+    label: Synthetic editing stock
+    accession: SYNTH-KO-STOCK-001
+  - id: convenient-reference
+    kind: assembly
+    label: Illustrative non-stock reference assembly
+    accession: SYNTH-KO-ASSEMBLY-001
+  - id: proposed-family-target
+    kind: gene
+    label: Illustrative susceptibility-gene-family target
+    accession: SYNTH-KO-GENE-001
+
+identity_edges:
+  - source_id: convenient-reference
+    target_id: proposed-family-target
+    relation: contains
+
+source_receipts:
+  - id: synthetic-fixture-receipt
+    kind: synthetic_fixture
+    title: Truth-known susceptibility-knockout fixture receipt
+    citation: Plant Evidence Compiler synthetic fixture, version 1.
+    checksum_sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+    verified: true
+    identity_ids:
+      - editing-stock
+      - convenient-reference
+      - proposed-family-target
+
+evidence:
+  - id: fixture-provenance
+    kind: provenance
+    title: Synthetic fixture provenance
+    description: >-
+      All scenario fields are public and synthetic; no external biological
+      payload or real material identity is asserted.
+    method: declarative YAML fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - editing-stock
+      - convenient-reference
+      - proposed-family-target
+    gate_ids:
+      - input_provenance
+      - reproducibility
+  - id: family-context
+    kind: similarity
+    title: Synthetic family-context evidence
+    description: >-
+      The fixture declares family-level context only; it does not establish
+      editing-stock identity, a causal role, or release-grade target sequence.
+    method: synthetic truth-known fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - proposed-family-target
+    gate_ids:
+      - gene_family_resolution
+    claim_ids:
+      - final-edit-release
+
+gates:
+  - id: identity_lock
+    disposition: HOLD
+    rationale: The editing stock is not linked to a complete reference identity.
+  - id: input_provenance
+    disposition: PASS
+    rationale: The public fixture has no external biological inputs to provenance-lock.
+    evidence_ids:
+      - fixture-provenance
+  - id: reproducibility
+    disposition: PASS
+    rationale: The synthetic scenario is fully represented in this YAML fixture.
+    evidence_ids:
+      - fixture-provenance
+  - id: contradiction_review
+    disposition: HOLD
+    rationale: The release-versus-evidence contradiction remains unresolved.
+    evidence_ids:
+      - family-context
+  - id: target_genotype_sequence
+    disposition: NO_RELEASE
+    rationale: No complete sequence reference is locked to the editing stock.
+  - id: gene_family_resolution
+    disposition: PASS
+    rationale: Family context is sufficient for illustrative planning only.
+    evidence_ids:
+      - family-context
+  - id: guide_specificity
+    disposition: NO_RELEASE
+    rationale: Target copies, haplotypes, and off-target scope in the editing stock are unresolved.
+  - id: causal_design
+    disposition: HOLD
+    rationale: Necessity, rescue, and independent-event requirements are incomplete.
+  - id: phenotype_design
+    disposition: HOLD
+    rationale: A blinded, replicated phenotype design is not declared.
+
+claims:
+  - id: final-edit-release
+    statement: Release final genotype-specific editing targets for the illustrative stock.
+    requested_level: causal
+    evidence_ids:
+      - family-context
+    public: true
+
+claim_ceiling:
+  level: descriptive
+  rationale: >-
+    Family context supports planning, not a final editing target, efficacy,
+    resistance, causality, or off-target-safety claim.
+  evidence_ids:
+    - family-context
+
+contradictions:
+  - id: release-exceeds-evidence
+    statement: Final edit release is requested without a stock-specific sequence lock.
+    severity: major
+    claim_ids:
+      - final-edit-release
+    evidence_ids:
+      - family-context
+    resolved: false
+
+public_release:
+  license: Apache-2.0
+  data_classification: public
+  contains_unpublished_sequences: false
+  contains_personal_data: false
+  contains_secrets: false

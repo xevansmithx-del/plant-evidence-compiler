@@ -1,0 +1,136 @@
+schema_version: "1.0"
+
+project:
+  id: illustrative-comparative-identity
+  title: Illustrative comparative identity-feasibility study
+  species: Illustrative crop species
+  study_kind: comparative_genomics
+  summary: >-
+    Synthetic fixture requiring publication-family identity, deduplication,
+    denominators, and qualified adjudication before biological comparison.
+
+identities:
+  - id: source-record-universe
+    kind: dataset
+    label: Synthetic source-record universe
+    accession: SYNTH-CI-UNIVERSE-001
+  - id: provisional-identity-units
+    kind: dataset
+    label: Synthetic provisional identity units
+    accession: SYNTH-CI-UNITS-001
+
+identity_edges: []
+
+source_receipts:
+  - id: synthetic-fixture-receipt
+    kind: synthetic_fixture
+    title: Truth-known comparative-identity fixture receipt
+    citation: Plant Evidence Compiler synthetic fixture, version 1.
+    checksum_sha256: "5555555555555555555555555555555555555555555555555555555555555555"
+    verified: true
+    identity_ids:
+      - source-record-universe
+      - provisional-identity-units
+
+evidence:
+  - id: candidate-universe-structure
+    kind: metadata
+    title: Synthetic candidate-universe representation
+    description: >-
+      The fixture declares a structurally valid candidate universe without
+      treating provisional units as deduplicated publications or biological samples.
+    method: synthetic truth-known fixture
+    verification: verified
+    receipt_ids:
+      - synthetic-fixture-receipt
+    identity_ids:
+      - source-record-universe
+      - provisional-identity-units
+    gate_ids:
+      - input_provenance
+      - reproducibility
+      - null_preservation
+    claim_ids:
+      - compare-biological-patterns
+
+gates:
+  - id: identity_lock
+    disposition: HOLD
+    rationale: Publication-family and version identities remain provisional.
+  - id: input_provenance
+    disposition: PASS
+    rationale: The synthetic representation is sufficient for feasibility planning.
+    evidence_ids:
+      - candidate-universe-structure
+  - id: reproducibility
+    disposition: PASS
+    rationale: The synthetic candidate-universe representation is deterministic.
+    evidence_ids:
+      - candidate-universe-structure
+  - id: contradiction_review
+    disposition: HOLD
+    rationale: Provisional identities are not an eligible biological denominator.
+    evidence_ids:
+      - candidate-universe-structure
+  - id: assembly_set
+    disposition: HOLD
+    rationale: No biological assembly set is declared for an analysis run.
+  - id: orthology_strategy
+    disposition: HOLD
+    rationale: No orthology strategy is declared for an analysis run.
+  - id: synteny_or_phylogeny
+    disposition: HOLD
+    rationale: No synteny or phylogeny evidence is declared for an analysis run.
+  - id: denominator_definition
+    disposition: HOLD
+    rationale: The candidate universe is not yet an eligible comparative denominator.
+  - id: null_preservation
+    disposition: PASS
+    rationale: The fixture preserves unresolved and no-run states explicitly.
+    evidence_ids:
+      - candidate-universe-structure
+  - id: publication_family_identity
+    disposition: HOLD
+    rationale: Publication-family and version identities remain provisional.
+  - id: deduplication
+    disposition: HOLD
+    rationale: Duplicate and overlapping identity units are not adjudicated.
+  - id: qualified_blinded_adjudication
+    disposition: HOLD
+    rationale: Qualified, blinded human adjudication has not occurred.
+  - id: biological_run
+    disposition: HOLD
+    rationale: No biological analysis run is declared by the fixture.
+
+claims:
+  - id: compare-biological-patterns
+    statement: Compare biological variation across the resolved study universe.
+    requested_level: association
+    evidence_ids:
+      - candidate-universe-structure
+    public: true
+
+claim_ceiling:
+  level: descriptive
+  rationale: >-
+    Candidate-universe and identity-feasibility planning only; biological
+    comparison awaits identity, denominator, and adjudication gates.
+  evidence_ids:
+    - candidate-universe-structure
+
+contradictions:
+  - id: provisional-units-not-denominator
+    statement: Provisional identity units cannot serve as an eligible biological denominator.
+    severity: major
+    claim_ids:
+      - compare-biological-patterns
+    evidence_ids:
+      - candidate-universe-structure
+    resolved: false
+
+public_release:
+  license: Apache-2.0
+  data_classification: public
+  contains_unpublished_sequences: false
+  contains_personal_data: false
+  contains_secrets: false

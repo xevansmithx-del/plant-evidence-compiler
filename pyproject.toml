@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plant-evidence-compiler"
+version = "0.1.0"
+description = "Fail-closed evidence and experiment compiler for plant genomics projects"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{name = "Plant Evidence Compiler contributors"}]
+keywords = ["plant-genomics", "reproducibility", "provenance", "crispr", "bioinformatics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "PyYAML>=6,<7",
+  "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "pytest-cov>=5,<7",
+  "ruff>=0.6,<1",
+]
+[project.scripts]
+plant-evidence = "plant_evidence.cli:app"
+
+[project.entry-points."tooluniverse.plugins"]
+plant-evidence = "plant_evidence_tu"
+
+[project.urls]
+Homepage = "https://github.com/xevansmithx-del/plant-evidence-compiler"
+Repository = "https://github.com/xevansmithx-del/plant-evidence-compiler"
+Issues = "https://github.com/xevansmithx-del/plant-evidence-compiler/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+plant_evidence_tu = ["data/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
